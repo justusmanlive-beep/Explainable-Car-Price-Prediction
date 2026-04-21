@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Updated Architecture Diagram</title>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ 
+          startOnLoad: true, 
+          theme: 'base',
+          themeVariables: {
+            fontFamily: 'arial',
+            fontSize: '16px'
+          }
+      });
+    </script>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            background-color: white; 
+            margin: 0; 
+        }
+        .container {
+            padding: 40px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="mermaid">
+        graph LR
+            classDef green fill:#d5e8d4,stroke:#82b366,stroke-width:2px;
+            classDef blue fill:#dae8fc,stroke:#6c8ebf,stroke-width:2px;
+            classDef yellow fill:#fff2cc,stroke:#d6b656,stroke-width:2px;
+            classDef pink fill:#f8cecc,stroke:#b85450,stroke-width:2px;
+            
+            A[(Raw Dataset<br>used_cars.csv)]:::green --> B[Data Preprocessing<br>Clean nulls, extract numbers]:::blue
+            B --> C[Feature Engineering<br>One-hot encoding, scaling]:::blue
+            C --> D{Data Split}:::yellow
+            
+            D -->|80% train| E[Model Training<br>Linear / Lasso / Random Forest]:::blue
+            D -->|20% test| F[Model Evaluation<br>MAE, RMSE, R-squared]:::blue
+            
+            E --> F
+            
+            F --> X[Explainable AI Engine<br>Feature Impact Translation]:::yellow
+            F --> G[Save Best Model<br>RandomForestModel.pkl]:::blue
+            
+            X --> G
+            
+            G --> H[Web Deployment<br>Flask Application]:::blue
+            H --> I([User Web Interface<br>Interactive Analytics Dashboard]):::pink
+            
+            I -->|User inputs car features| J[Live Prediction Algorithm]:::blue
+            J -->|Returns Price & XAI Transparency| I
+        </div>
+    </div>
+</body>
+</html>

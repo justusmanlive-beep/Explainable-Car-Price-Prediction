@@ -1,0 +1,10 @@
+used_car.csv
+.ml_libs/
+venv/
+venv_fresh/
+venv_new/
+.ipynb_checkpoints/
+__pycache__/
+*.ipynb
+*.whl
+.vscode/

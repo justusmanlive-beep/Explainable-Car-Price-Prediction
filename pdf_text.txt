@@ -1,0 +1,183 @@
+1 
+ 
+COM748 Masters Research Project 
+Project Proposal Form 
+ 
+Student Name 
+Student Number 
+Supervisor Name 
+Muhammad Usman 
+20066682 
+Muhammed Sihan Haroon 
+ 
+Project Title  
+ 
+Explainable and Fair Machine Learning System for Used Car Price Prediction. 
+ 
+ 
+Problem Statement (100 words)  
+Accurate pricing of used cars is essential for buyers, sellers, and online marketplaces. Traditional 
+pricing methods often rely on manual estimation or simple rules, which fail to capture the complex 
+relationships between vehicle attributes such as mileage, age, brand, engine size, and fuel type [1], 
+[2]. Although machine learning can improve prediction accuracy, many models lack transparency and 
+are difficult for users to trust [5]. This project aims to develop a machine learning-based used car price 
+prediction system using regression techniques. The system will provide accurate price estimates and 
+interpretability, helping users understand which factors most influence the predicted price. 
+ 
+Background Research (500 words)  
+ 
+The used car market is a major part of the global automotive industry, where fair and accurate pricing 
+is crucial for both buyers and sellers. Traditionally, vehicle valuation has been performed using expert 
+judgment, rule-based systems, or simple statistical models. However, these approaches are limited 
+in their ability to handle large datasets and complex relationships between multiple vehicle features 
+such as age, mileage, fuel type, engine capacity, transmission type, and brand [1], [3]. 
+With the growth of online car marketplaces and the availability of large-scale datasets, machine 
+learning has become a popular approach for price prediction problems. Regression-based models 
+are widely used for this purpose because they can learn relationships between input features and 
+continuous target variables such as price. Linear Regression is commonly used as a baseline model 
+due to its simplicity, efficiency, and interpretability. However, it can suffer from overfitting and 
+multicollinearity when many features are involved [2]. To address these issues, regularization 
+techniques such as Lasso Regression are used, which penalize less important features and help 
+improve generalization while also performing feature selection [4]. 
+Several studies have demonstrated that machine learning models can achieve better performance 
+than traditional pricing methods when applied to used car datasets [1], [2], [4]. Public datasets, such 
+as those available on Kaggle, provide real-world vehicle listings that include attributes like brand, 
+model year, mileage, fuel type, transmission, and price. These datasets make it possible to build 
+reproducible and realistic prediction systems for academic research. 
+Despite improvements in predictive accuracy, one major limitation of many machine learning systems 
+is their lack of transparency. Users often do not understand why a certain price is predicted, which 
+reduces trust in automated systems. Explainable Artificial Intelligence (XAI) techniques have been 
+introduced to address this issue by providing insights into how models make decisions [5]. In 
+regression models, feature coefficients and importance scores can be analysed to explain how 
+different attributes influence the final prediction. 
+Another important concern is fairness and bias in automated decision systems. If the training data 
+contains bias, the model may unfairly favor or penalize certain types of vehicles or brands. Although 
+2 
+ 
+this project focuses on relatively simple and interpretable models, attention will still be given to 
+analysing feature influence and ensuring that predictions are reasonable and transparent [5]. 
+Building on existing research, this project will develop an explainable used car price prediction system 
+using Linear and Lasso Regression, trained on a Kaggle used car dataset. The system will also 
+include a simple web interface to demonstrate practical usability. 
+ 
+Project Aim and Objectives (300 words) 
+ 
+Aim 
+The aim of this project is to design and implement an explainable machine learning system for 
+predicting used car prices using regression models, with a focus on accuracy, transparency, and 
+practical usability. 
+Research Questions: 
+RQ1: How accurately can Linear Regression and Lasso Regression predict used car prices using a 
+real-world 
+dataset? 
+RQ2: Which vehicle features have the greatest influence on the predicted price? 
+RQ3: How can model interpretability be improved using explainable machine learning techniques? 
+RQ4: What are the limitations of using simple regression models for fair and transparent price 
+prediction? 
+Objectives 
+1. To select and analyze a publicly available used car dataset from Kaggle containing real-world 
+vehicle listings. 
+2. To preprocess the dataset by handling missing values, encoding categorical variables, scaling 
+numerical features, and removing outliers. 
+3. To implement Linear Regression as a baseline model for used car price prediction. 
+4. To implement Lasso Regression to improve generalization and perform feature selection. 
+5. To evaluate model performance using regression metrics such as RMSE, MAE, and R-
+squared. 
+6. To analyze model coefficients and feature importance to improve interpretability of predictions. 
+7. To develop a simple web-based interface using Flask and HTML that allows users to input car 
+details and receive a predicted price. 
+8. To compare results, discuss limitations, and document findings in the final dissertation. 
+ 
+Methodology/approach (400 words) 
+ 
+This project will follow a quantitative and experimental research methodology focused on developing 
+and evaluating machine learning regression models for used car price prediction. The primary dataset 
+will be the Used Car Price Prediction Dataset from Kaggle (by taeef najib), which contains vehicle 
+attributes such as brand, model year, mileage, fuel type, engine size, transmission, and price. The 
+dataset is publicly available on Kaggle and can be accessed at the following link: 
+https://www.kaggle.com/datasets/taeefnajib/used-car-price-prediction-dataset 
+3 
+ 
+The first stage of the project involves data exploration and preprocessing. This includes handling 
+missing values, removing duplicate records, encoding categorical variables using techniques such as 
+one-hot encoding, and normalizing or scaling numerical features. Outlier detection will also be 
+performed to reduce the negative impact of extreme values on model performance. Exploratory data 
+analysis will be conducted to understand the relationships between input features and the target 
+variable (price). 
+After preprocessing, the dataset will be divided into training and testing sets. Two regression models 
+will then be developed using the scikit-learn library: Linear Regression as a baseline model and Lasso 
+Regression as a regularized model to reduce overfitting and perform feature selection. The 
+hyperparameters of the Lasso model will be tuned using cross-validation to improve predictive 
+performance and generalization. 
+The trained models will be evaluated using standard regression performance metrics, including Root 
+Mean Squared Error (RMSE), Mean Absolute Error (MAE), and the R-squared score. The 
+performance of both models will be compared to determine which approach provides better accuracy 
+and reliability for used car price prediction. 
+To improve transparency and interpretability, the model coefficients and feature importance will be 
+analyzed to explain how different vehicle attributes influence the predicted price. This step ensures 
+that the system is not only accurate but also understandable and trustworthy. 
+Finally, the best-performing model will be integrated into a simple web application developed using 
+Flask and HTML. This interface will allow users to input car features and obtain a predicted price. The 
+complete system will be tested for correctness and usability, and the experimental results will be 
+documented in the final report. 
+Simple Workflow: The system follows a pipeline consisting of dataset collection, data preprocessing, 
+model training, model evaluation, explainability analysis, and deployment through a web-based 
+interface. 
+ 
+4 
+ 
+ 
+Legal/ Social/ Ethical Issues (200 words) 
+ 
+This project will use only publicly available and anonymised data from Kaggle, ensuring compliance 
+with data protection and privacy regulations. No personal or sensitive user information will be 
+collected or processed. The dataset is intended for research and educational use, and its usage will 
+follow the terms specified by the data provider. 
+From a social perspective, an automated pricing system can support fairer and more consistent used 
+car valuations, benefiting both buyers and sellers. However, there is a risk that machine learning 
+models may reflect biases present in the training data. Therefore, this project emphasizes 
+transparency and analysis of feature influence to reduce the risk of unfair or misleading predictions. 
+Ethically, the system will be presented as a decision-support tool rather than a replacement for human 
+judgment. The limitations of the model will be clearly discussed, and users will be informed that 
+predictions are estimates rather than guaranteed prices. 
+ 
+Project & Risk Management (300 words) 
+ 
+The project will be managed using a structured plan divided into phases: literature review, data 
+collection and preprocessing, model development, evaluation, web application development, 
+and final report writing. A Gantt chart will be used to plan and monitor progress throughout the 
+project. 
+Progress will be tracked using version control tools such as GitHub. Key risks include data 
+quality issues, model underperformance, and time management constraints. To reduce these 
+risks, data exploration will be performed early, and baseline models will be implemented first 
+to ensure a working system is available. 
+Technical risks are minimal because Linear and Lasso Regression models are computationally 
+efficient and can be trained on a standard personal computer. If any issues arise with the 
+dataset, alternative similar Kaggle datasets can be used as backups. Time management risks 
+will be reduced by setting weekly milestones and prioritizing core components such as data 
+preprocessing and model training before developing the web interface. 
+ 
+ 
+References in IEEE format (Approx 5 References) 
+ 
+[1] C. Jin, “Price Prediction of Used Cars Using Machine Learning,” in Proc. 2021 IEEE International 
+Conference on Engineering, Science & Innovative Technology (ICESIT), Nov. 2021, doi: 
+10.1109/ICESIT53460.2021.9696839.Available: 
+https://doi.org/10.1109/ICESIT53460.2021.9696839 
+[2] J. Lin, “Predicting Used Car Price Based on Machine Learning,” in Proc. 1st International 
+Conference on E-commerce and Artificial Intelligence (ECAI), 2024, pp. 553–560, doi: 
+10.5220/0013270500004568. Available: https://doi.org/10.5220/0013270500004568 
+[3] R. Uma, J. Kamal, G. S. S. Thandavan, and S. Raghul, “Forecasting Vehicle Prices Using Machine 
+Learning Techniques,” Int. J. Eng. Res. Technol., vol. 11, no. 6, Jun. 2022. Available: 
+https://www.ijert.org/forecasting-vehicle-prices-using-machine-learning-techniques 
+[4] M. Hankar, M. Birjali, and A. Beni-Hssane, “Used Car Price Prediction Using Machine Learning: 
+A Case Study,” in Proc. 2022 11th Int. Symp. on Signal, Image, Video and Communications (ISIVC), 
+IEEE, 2022. Available: https://ieeexplore.ieee.org/document/9800719 
+5 
+ 
+[5] A. Mehrabi, M. Morstatter, N. Saxena, K. Lerman, and A. Galstyan, “A Survey on Bias and 
+Fairness in Machine Learning,” IEEE Access, vol. 9, pp. 87208–87244, 2021, doi: 
+10.1109/ACCESS.2021.3084097. Available: https://ieeexplore.ieee.org/document/9446755 
+ 
+ 
+ 

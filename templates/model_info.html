@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Information Board</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --accent-blue: #00d2ff;
+            --accent-green: #00ff87;
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(148, 163, 184, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(129, 140, 248, 0.1) 0px, transparent 50%);
+            color: #f1f5f9;
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .navbar-custom {
+            background: transparent;
+            padding: 1rem 2rem;
+            position: absolute;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+        }
+        
+        .trophy-card {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-left: 5px solid #10b981;
+        }
+
+        h2, h4 { font-weight: 700; color: white; }
+    </style>
+</head>
+<body>
+    <nav class="navbar-custom">
+        <div class="brand d-flex align-items-center">
+            <i class="fas fa-microchip mr-2 text-primary"></i> <span class="font-weight-bold">AI Predictor</span>
+            <span class="mx-3 text-muted">|</span>
+            <a href="/" class="text-white text-decoration-none mr-3"><i class="fas fa-home"></i> Home</a>
+            <a href="/model_info" class="text-white text-decoration-none mr-3" style="color:var(--accent-blue) !important; font-weight:bold;"><i class="fas fa-chart-pie"></i> Model Information</a>
+        </div>
+        <a href="/logout" class="btn btn-outline-danger btn-sm text-white"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+
+    <div class="container" style="margin-top: 80px;">
+        <!-- Header -->
+        <div class="mb-4 d-flex align-items-center">
+            <h3 class="font-weight-bold m-0"><i class="fas fa-poll mr-2" style="color:#facc15;"></i> Model Performance Comparison</h3>
+        </div>
+
+        <!-- Chart Container -->
+        <div class="glass-card">
+            <div style="height: 350px;">
+                <canvas id="accuracyChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Best Model Card -->
+        <!-- Determine best model dynamically via jinja or JS -- we'll use Jinja logic -->
+        {% set best = namespace(r2=0, name="") %}
+        {% for key, data in metrics.items() %}
+            {% if data.r2 > best.r2 %}
+                {% set best.r2 = data.r2 %}
+                {% set best.name = data.name %}
+            {% endif %}
+        {% endfor %}
+
+        <div class="glass-card trophy-card mt-4">
+            <h4 class="mb-3"><i class="fas fa-trophy mr-2" style="color:#fbbf24;"></i>Best Performing Model</h4>
+            <p style="font-size:1.1rem; margin-bottom: 0.5rem;">
+                <strong>{{ best.name }}</strong> achieves the highest variance explanation accuracy at <strong>{{ (best.r2 * 100)|round(2) }}%</strong> R².
+            </p>
+            <p class="text-muted mb-0">This model is highly recommended for production deployment and critical financial predictions.</p>
+        </div>
+
+        <!-- Description Grid -->
+        <h4 class="font-weight-bold mt-5 mb-4"><i class="fas fa-book mr-2" style="color:#60a5fa;"></i>Model Descriptions</h4>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="glass-card h-100 p-4">
+                    <h5 class="text-light"><i class="fas fa-superscript mr-2 text-info"></i>Linear Regression</h5>
+                    <hr style="border-color: rgba(255,255,255,0.1);">
+                    <p class="text-muted small"><strong>Overview:</strong> The foundational baseline for modelling. Uses Ordinary Least Squares (OLS) to fit a straight line across all features.</p>
+                    <p class="text-muted small"><strong>Limitation:</strong> Because the dataset has over 1,480+ dummy features, standard Linear Regression suffers significantly from multicollinearity and mathematical overfitting.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="glass-card h-100 p-4">
+                    <h5 class="text-light"><i class="fas fa-filter mr-2 text-primary"></i>Lasso Regression</h5>
+                    <hr style="border-color: rgba(255,255,255,0.1);">
+                    <p class="text-muted small"><strong>Overview:</strong> Linear Regression upgraded with an L1-Regularization penalty. As mathematically proven by Hankar et al. (2022).</p>
+                    <p class="text-muted small"><strong>Advantage:</strong> Shrinks noisy, redundant categorical variables exactly to zero, performing automatic feature selection and dramatically improving accuracy.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="glass-card h-100 p-4">
+                    <h5 class="text-light"><i class="fas fa-network-wired mr-2 text-success"></i>Random Forest</h5>
+                    <hr style="border-color: rgba(255,255,255,0.1);">
+                    <p class="text-muted small"><strong>Overview:</strong> A highly powerful Machine Learning ensemble algorithm building 100 separate decision trees.</p>
+                    <p class="text-muted small"><strong>Advantage:</strong> Explains complex non-linear pricing logic (e.g. why age degrades sport cars uniquely). Unparalleled accuracy, resulting in massive R² performance gains.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Parse backend metrics into JS -->
+    <script>
+        const metricsData = {{ metrics | tojson | safe }};
+        
+        let labels = [];
+        let scores = [];
+        let colors = [];
+
+        // Identify the best score to color it green
+        let best_score = 0;
+        let dataEntries = Object.values(metricsData);
+        dataEntries.forEach(d => {
+            if (d.r2 > best_score) best_score = d.r2;
+        });
+
+        // Push data to arrays
+        dataEntries.forEach(d => {
+            labels.push(d.name);
+            let percent = d.r2 * 100;
+            scores.push(percent);
+            if (d.r2 === best_score) {
+                colors.push('#00ff87'); // Green for winner
+            } else {
+                colors.push('#00d2ff'); // Blue for others
+            }
+        });
+
+        const ctx = document.getElementById('accuracyChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Accuracy (R² %)',
+                    data: scores,
+                    backgroundColor: colors,
+                    barPercentage: 0.6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.parsed.y.toFixed(2) + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: { color: 'rgba(255,255,255,0.05)' },
+                        ticks: { color: '#94a3b8' },
+                        title: { display: true, text: 'Variance Extracted / R² Accuracy (%)', color: '#64748b' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#94a3b8', font: { weight: 'bold' } }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Insights | XAI</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --accent-blue: #38bdf8;
+            --accent-purple: #818cf8;
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(148, 163, 184, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(129, 140, 248, 0.15) 0px, transparent 50%);
+            color: #f1f5f9;
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .navbar-custom {
+            background: transparent;
+            padding: 1rem 2rem;
+            position: absolute;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logout-btn {
+            color: white;
+            background: rgba(255, 68, 68, 0.2);
+            border: 1px solid rgba(255, 68, 68, 0.3);
+            padding: 8px 20px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .logout-btn:hover { background: #ff4444; color: white; text-decoration: none; }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        h1 { font-weight: 700; background: linear-gradient(to right, var(--accent-blue), var(--accent-purple)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 2rem; }
+        
+        .progress {
+            background-color: rgba(255, 255, 255, 0.1);
+            height: 12px;
+            border-radius: 10px;
+        }
+        .progress-bar.pos { background-color: #10b981; }
+        .progress-bar.neg { background-color: #ef4444; }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar-custom">
+        <div class="brand d-flex align-items-center">
+            <i class="fas fa-microchip mr-2 text-primary"></i> <span class="font-weight-bold">AI Predictor</span>
+            <span class="mx-3 text-muted">|</span>
+            <a href="/" class="text-white text-decoration-none mr-3"><i class="fas fa-home"></i> Home</a>
+            <a href="/insights" class="text-white text-decoration-none"><i class="fas fa-chart-pie"></i> Model Insights (XAI)</a>
+        </div>
+        <a href="/logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+
+    <div class="container" style="margin-top: 80px;">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="text-center mb-5">
+                    <h1>Global Model Transparency</h1>
+                    <p class="text-muted">A deep dive into how the Lasso Regression algorithm makes decisions across the entire dataset.</p>
+                </div>
+
+                <div class="glass-card">
+                    <h3 class="mb-4 text-white"><i class="fas fa-chart-bar text-primary mr-2"></i> Top 15 Most Important Features</h3>
+                    <p class="text-muted mb-5">This chart shows the absolute impact of each feature on predicting the car price (based on model coefficients). Features with larger bars have the most significant overall influence on valuations.</p>
+                    
+                    {% for feature in global_features %}
+                    {% set percentage = (feature.importance | abs) / (global_features[0].importance | abs) * 100 %}
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="font-weight-bold text-light">{{ feature.feature }}</span>
+                            <span class="text-muted">Coefficient: {{ "%.2f"|format(feature.importance) }}</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar {% if feature.importance > 0 %}pos{% else %}neg{% endif %}" role="progressbar" style="width: {{ percentage }}%"></div>
+                        </div>
+                        <small class="text-muted">{% if feature.importance > 0 %}Increases Price{% else %}Decreases Price{% endif %}</small>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

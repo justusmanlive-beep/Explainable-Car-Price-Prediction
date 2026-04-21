@@ -1,0 +1,22 @@
+{
+  "linear": {
+    "mae": 8432.75,
+    "rmse": 11726.61,
+    "r2": 0.6863,
+    "name": "Linear Regression"
+  },
+  "lasso": {
+    "alpha": 1.0,
+    "mae": 8265.85,
+    "rmse": 11515.69,
+    "r2": 0.6975,
+    "name": "Lasso Regression"
+  },
+  "random_forest": {
+    "trees": 100,
+    "mae": 5948.75,
+    "rmse": 8824.82,
+    "r2": 0.8223,
+    "name": "Random Forest"
+  }
+}
